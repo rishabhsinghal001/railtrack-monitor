@@ -1,0 +1,222 @@
+[
+  {
+    "dataset_ref": "IN001",
+    "section_number": "UDZ-RPZ",
+    "inspection_date": "2026-10-03",
+    "inspection_time": "07:07",
+    "status": "Completed",
+    "notes": "[SIMULATED DATA] Visual rail and fastening inspection. No visible anomaly recorded in this simulated sample.",
+    "station_from": "UDZ",
+    "station_to": "RPZ",
+    "inspection_type": "Visual rail and fastening inspection"
+  },
+  {
+    "dataset_ref": "IN002",
+    "section_number": "RPZ-MVJ",
+    "inspection_date": "2026-10-05",
+    "inspection_time": "08:14",
+    "status": "Completed",
+    "notes": "[SIMULATED DATA] Sleeper and fastening visual check. Sample check: fittings recorded as satisfactory.",
+    "station_from": "RPZ",
+    "station_to": "MVJ",
+    "inspection_type": "Sleeper and fastening visual check"
+  },
+  {
+    "dataset_ref": "IN003",
+    "section_number": "MVJ-FAN",
+    "inspection_date": "2026-10-07",
+    "inspection_time": "09:21",
+    "status": "Requiring Attention",
+    "notes": "[SIMULATED DATA] Ballast and drainage visual check. Drainage observation requires supervisor review.",
+    "station_from": "MVJ",
+    "station_to": "FAN",
+    "inspection_type": "Ballast and drainage visual check"
+  },
+  {
+    "dataset_ref": "IN004",
+    "section_number": "FAN-KIN",
+    "inspection_date": "2026-10-09",
+    "inspection_time": "10:28",
+    "status": "Completed",
+    "notes": "[SIMULATED DATA] Rail joint and fastening inspection. Sample inspection record; not a real finding.",
+    "station_from": "FAN",
+    "station_to": "KIN",
+    "inspection_type": "Rail joint and fastening inspection"
+  },
+  {
+    "dataset_ref": "IN005",
+    "section_number": "KIN-COR",
+    "inspection_date": "2026-10-11",
+    "inspection_time": "11:35",
+    "status": "Completed",
+    "notes": "[SIMULATED DATA] Track alignment visual check. No issue recorded in this simulated sample.",
+    "station_from": "KIN",
+    "station_to": "COR",
+    "inspection_type": "Track alignment visual check"
+  },
+  {
+    "dataset_ref": "IN006",
+    "section_number": "COR-BHL",
+    "inspection_date": "2026-10-13",
+    "inspection_time": "12:42",
+    "status": "Requiring Attention",
+    "notes": "[SIMULATED DATA] Sleeper condition inspection. Sleeper condition observation needs follow-up.",
+    "station_from": "COR",
+    "station_to": "BHL",
+    "inspection_type": "Sleeper condition inspection"
+  },
+  {
+    "dataset_ref": "IN007",
+    "section_number": "BHL-MDL",
+    "inspection_date": "2026-10-01",
+    "inspection_time": "06:49",
+    "status": "Completed",
+    "notes": "[SIMULATED DATA] Rail and fastening visual check. Sample inspection record.",
+    "station_from": "BHL",
+    "station_to": "MDL",
+    "inspection_type": "Rail and fastening visual check"
+  },
+  {
+    "dataset_ref": "IN008",
+    "section_number": "MDL-GBP",
+    "inspection_date": "2026-10-03",
+    "inspection_time": "07:56",
+    "status": "Completed",
+    "notes": "[SIMULATED DATA] Ballast profile visual check. Simulated observation recorded for dashboard demonstration.",
+    "station_from": "MDL",
+    "station_to": "GBP",
+    "inspection_type": "Ballast profile visual check"
+  },
+  {
+    "dataset_ref": "IN009",
+    "section_number": "GBP-BJNR",
+    "inspection_date": "2026-10-05",
+    "inspection_time": "08:03",
+    "status": "Requiring Attention",
+    "notes": "[SIMULATED DATA] Rail joint inspection. Joint area should be reviewed in this demo dataset.",
+    "station_from": "GBP",
+    "station_to": "BJNR",
+    "inspection_type": "Rail joint inspection"
+  },
+  {
+    "dataset_ref": "IN010",
+    "section_number": "BJNR-NSD",
+    "inspection_date": "2026-10-07",
+    "inspection_time": "09:10",
+    "status": "Completed",
+    "notes": "[SIMULATED DATA] Drainage and formation visual check. Sample inspection record.",
+    "station_from": "BJNR",
+    "station_to": "NSD",
+    "inspection_type": "Drainage and formation visual check"
+  },
+  {
+    "dataset_ref": "IN011",
+    "section_number": "NSD-AII",
+    "inspection_date": "2026-10-09",
+    "inspection_time": "10:17",
+    "status": "Completed",
+    "notes": "[SIMULATED DATA] Rail and sleeper visual check. No issue recorded in this simulated sample.",
+    "station_from": "NSD",
+    "station_to": "AII",
+    "inspection_type": "Rail and sleeper visual check"
+  },
+  {
+    "dataset_ref": "IN012",
+    "section_number": "AII-KSG",
+    "inspection_date": "2026-10-11",
+    "inspection_time": "11:24",
+    "status": "Requiring Attention",
+    "notes": "[SIMULATED DATA] Points and crossings visual check. Simulated follow-up note.",
+    "station_from": "AII",
+    "station_to": "KSG",
+    "inspection_type": "Points and crossings visual check"
+  },
+  {
+    "dataset_ref": "IN013",
+    "section_number": "KSG-FL",
+    "inspection_date": "2026-10-13",
+    "inspection_time": "12:31",
+    "status": "Completed",
+    "notes": "[SIMULATED DATA] Fastening and rail surface visual check. Sample inspection record.",
+    "station_from": "KSG",
+    "station_to": "FL",
+    "inspection_type": "Fastening and rail surface visual check"
+  },
+  {
+    "dataset_ref": "IN014",
+    "section_number": "FL-JOB",
+    "inspection_date": "2026-10-01",
+    "inspection_time": "06:38",
+    "status": "Completed",
+    "notes": "[SIMULATED DATA] Ballast and drainage visual check. No issue recorded in this simulated sample.",
+    "station_from": "FL",
+    "station_to": "JOB",
+    "inspection_type": "Ballast and drainage visual check"
+  },
+  {
+    "dataset_ref": "IN015",
+    "section_number": "JOB-JP",
+    "inspection_date": "2026-10-03",
+    "inspection_time": "07:45",
+    "status": "Requiring Attention",
+    "notes": "[SIMULATED DATA] Track section visual inspection. Simulated observation awaiting supervisor review.",
+    "station_from": "JOB",
+    "station_to": "JP",
+    "inspection_type": "Track section visual inspection"
+  },
+  {
+    "dataset_ref": "IN016",
+    "section_number": "UDZ-MVJ",
+    "inspection_date": "2026-10-05",
+    "inspection_time": "08:52",
+    "status": "Completed",
+    "notes": "[SIMULATED DATA] Routine track walk-through. Simulated routine inspection entry.",
+    "station_from": "UDZ",
+    "station_to": "MVJ",
+    "inspection_type": "Routine track walk-through"
+  },
+  {
+    "dataset_ref": "IN017",
+    "section_number": "MVJ-COR",
+    "inspection_date": "2026-10-07",
+    "inspection_time": "09:59",
+    "status": "Completed",
+    "notes": "[SIMULATED DATA] Rail and sleeper visual check. Simulated routine inspection entry.",
+    "station_from": "MVJ",
+    "station_to": "COR",
+    "inspection_type": "Rail and sleeper visual check"
+  },
+  {
+    "dataset_ref": "IN018",
+    "section_number": "COR-MDL",
+    "inspection_date": "2026-10-09",
+    "inspection_time": "10:06",
+    "status": "Requiring Attention",
+    "notes": "[SIMULATED DATA] Fastening and joint inspection. Simulated observation; not a verified defect.",
+    "station_from": "COR",
+    "station_to": "MDL",
+    "inspection_type": "Fastening and joint inspection"
+  },
+  {
+    "dataset_ref": "IN019",
+    "section_number": "MDL-AII",
+    "inspection_date": "2026-10-11",
+    "inspection_time": "11:13",
+    "status": "Completed",
+    "notes": "[SIMULATED DATA] Track alignment and ballast check. Simulated routine inspection entry.",
+    "station_from": "MDL",
+    "station_to": "AII",
+    "inspection_type": "Track alignment and ballast check"
+  },
+  {
+    "dataset_ref": "IN020",
+    "section_number": "AII-JP",
+    "inspection_date": "2026-10-13",
+    "inspection_time": "12:20",
+    "status": "Completed",
+    "notes": "[SIMULATED DATA] Section-wide visual check. Simulated routine inspection entry.",
+    "station_from": "AII",
+    "station_to": "JP",
+    "inspection_type": "Section-wide visual check"
+  }
+]

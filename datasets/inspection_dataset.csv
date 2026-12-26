@@ -1,0 +1,21 @@
+dataset_ref,section_number,inspection_date,inspection_time,status,notes,station_from,station_to,inspection_type
+IN001,UDZ-RPZ,2026-10-03,07:07,Completed,[SIMULATED DATA] Visual rail and fastening inspection. No visible anomaly recorded in this simulated sample.,UDZ,RPZ,Visual rail and fastening inspection
+IN002,RPZ-MVJ,2026-10-05,08:14,Completed,[SIMULATED DATA] Sleeper and fastening visual check. Sample check: fittings recorded as satisfactory.,RPZ,MVJ,Sleeper and fastening visual check
+IN003,MVJ-FAN,2026-10-07,09:21,Requiring Attention,[SIMULATED DATA] Ballast and drainage visual check. Drainage observation requires supervisor review.,MVJ,FAN,Ballast and drainage visual check
+IN004,FAN-KIN,2026-10-09,10:28,Completed,[SIMULATED DATA] Rail joint and fastening inspection. Sample inspection record; not a real finding.,FAN,KIN,Rail joint and fastening inspection
+IN005,KIN-COR,2026-10-11,11:35,Completed,[SIMULATED DATA] Track alignment visual check. No issue recorded in this simulated sample.,KIN,COR,Track alignment visual check
+IN006,COR-BHL,2026-10-13,12:42,Requiring Attention,[SIMULATED DATA] Sleeper condition inspection. Sleeper condition observation needs follow-up.,COR,BHL,Sleeper condition inspection
+IN007,BHL-MDL,2026-10-01,06:49,Completed,[SIMULATED DATA] Rail and fastening visual check. Sample inspection record.,BHL,MDL,Rail and fastening visual check
+IN008,MDL-GBP,2026-10-03,07:56,Completed,[SIMULATED DATA] Ballast profile visual check. Simulated observation recorded for dashboard demonstration.,MDL,GBP,Ballast profile visual check
+IN009,GBP-BJNR,2026-10-05,08:03,Requiring Attention,[SIMULATED DATA] Rail joint inspection. Joint area should be reviewed in this demo dataset.,GBP,BJNR,Rail joint inspection
+IN010,BJNR-NSD,2026-10-07,09:10,Completed,[SIMULATED DATA] Drainage and formation visual check. Sample inspection record.,BJNR,NSD,Drainage and formation visual check
+IN011,NSD-AII,2026-10-09,10:17,Completed,[SIMULATED DATA] Rail and sleeper visual check. No issue recorded in this simulated sample.,NSD,AII,Rail and sleeper visual check
+IN012,AII-KSG,2026-10-11,11:24,Requiring Attention,[SIMULATED DATA] Points and crossings visual check. Simulated follow-up note.,AII,KSG,Points and crossings visual check
+IN013,KSG-FL,2026-10-13,12:31,Completed,[SIMULATED DATA] Fastening and rail surface visual check. Sample inspection record.,KSG,FL,Fastening and rail surface visual check
+IN014,FL-JOB,2026-10-01,06:38,Completed,[SIMULATED DATA] Ballast and drainage visual check. No issue recorded in this simulated sample.,FL,JOB,Ballast and drainage visual check
+IN015,JOB-JP,2026-10-03,07:45,Requiring Attention,[SIMULATED DATA] Track section visual inspection. Simulated observation awaiting supervisor review.,JOB,JP,Track section visual inspection
+IN016,UDZ-MVJ,2026-10-05,08:52,Completed,[SIMULATED DATA] Routine track walk-through. Simulated routine inspection entry.,UDZ,MVJ,Routine track walk-through
+IN017,MVJ-COR,2026-10-07,09:59,Completed,[SIMULATED DATA] Rail and sleeper visual check. Simulated routine inspection entry.,MVJ,COR,Rail and sleeper visual check
+IN018,COR-MDL,2026-10-09,10:06,Requiring Attention,[SIMULATED DATA] Fastening and joint inspection. Simulated observation; not a verified defect.,COR,MDL,Fastening and joint inspection
+IN019,MDL-AII,2026-10-11,11:13,Completed,[SIMULATED DATA] Track alignment and ballast check. Simulated routine inspection entry.,MDL,AII,Track alignment and ballast check
+IN020,AII-JP,2026-10-13,12:20,Completed,[SIMULATED DATA] Section-wide visual check. Simulated routine inspection entry.,AII,JP,Section-wide visual check

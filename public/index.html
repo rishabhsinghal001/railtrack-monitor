@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1d33">
+  <title>Railway Track Inspection System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <section id="authView" class="auth-shell">
+    <div class="auth-art">
+      <div class="brand brand-light"><span class="brand-mark">RT</span><span>RailTrack<span class="brand-muted"> Monitor</span></span></div>
+      <div class="auth-copy">
+        <p class="eyebrow">TRACK SAFETY • DIGITAL OPERATIONS</p>
+        <h1>Every inspection.<br><span>One safer track.</span></h1>
+        <p>Record inspections, report visible defects, and follow maintenance progress from one workspace.</p>
+      </div>
+      <div class="auth-bottom"><span class="pulse-dot"></span> Inspection & maintenance reporting prototype</div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-panel-inner">
+        <div class="brand brand-dark"><span class="brand-mark">RT</span><span>RailTrack Monitor</span></div>
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-auth-tab="login">Sign in</button>
+          <button class="auth-tab" data-auth-tab="register">Create worker account</button>
+        </div>
+        <form id="loginForm" class="form-stack">
+          <div><p class="eyebrow">WELCOME BACK</p><h2>Sign in to your account</h2><p class="muted">Use your registered railway workspace account.</p></div>
+          <label>Email address<input type="email" name="email" autocomplete="username" placeholder="you@example.com" required></label>
+          <label>Password<input type="password" name="password" autocomplete="current-password" placeholder="Enter password" required></label>
+          <button class="btn btn-primary btn-full" type="submit">Sign in <span>→</span></button>
+          <div class="demo-box" style="margin-top:14px;">
+            <strong>Demo Accounts (Click to Auto-Fill):</strong>
+            <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" id="fillDemoWorkerBtn" style="font-size:12px; padding:4px 8px;">👷 Worker</button>
+              <button type="button" class="btn btn-outline btn-sm" id="fillDemoSupBtn" style="font-size:12px; padding:4px 8px;">🛡️ Supervisor</button>
+              <button type="button" class="btn btn-outline btn-sm" id="fillDemoAdminBtn" style="font-size:12px; padding:4px 8px;">⚙️ Admin</button>
+            </div>
+            <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--line); font-size:12px;">
+              <strong>Dedicated Role Portals:</strong>
+              <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;">
+                <a href="/admin" class="badge" style="text-decoration:none; background:#fee2e2; color:#991b1b; padding:4px 8px;">⚙️ Admin (5501)</a>
+                <a href="/supervisor" class="badge" style="text-decoration:none; background:#eff6ff; color:#1d4ed8; padding:4px 8px;">🛡️ Supervisor (5502)</a>
+                <a href="/worker" class="badge" style="text-decoration:none; background:#ecfdf5; color:#065f46; padding:4px 8px;">👷 Worker (5503)</a>
+              </div>
+            </div>
+          </div>
+        </form>
+        <form id="registerForm" class="form-stack hidden">
+          <div><p class="eyebrow">GET STARTED</p><h2>Create a worker account</h2><p class="muted">New registrations receive worker access. Supervisor accounts are provisioned separately.</p></div>
+          <label>Full name<input type="text" name="name" minlength="2" maxlength="100" autocomplete="name" required></label>
+          <label>Email address<input type="email" name="email" autocomplete="email" required></label>
+          <label>Password <span class="label-hint">At least 8 characters</span><input type="password" name="password" minlength="8" autocomplete="new-password" required></label>
+          <button class="btn btn-primary btn-full" type="submit">Create account <span>→</span></button>
+        </form>
+        <p class="auth-foot">Mini-project demonstration • Do not use for live railway safety decisions.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand brand-light sidebar-brand"><span class="brand-mark">RT</span><span>RailTrack<span class="brand-muted"> Monitor</span></span></div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-item" data-page="inspections"><span class="nav-icon">▤</span> Inspections</button>
+        <button class="nav-item" data-page="defects"><span class="nav-icon">⚠</span> Defect reports <span id="navOpenCount" class="nav-count">0</span></button>
+        <button class="nav-item" data-page="new-inspection"><span class="nav-icon">＋</span> New inspection</button>
+        <button class="nav-item" data-page="new-defect"><span class="nav-icon">⊕</span> Report a defect</button>
+      </nav>
+      <div class="sidebar-note"><span class="pulse-dot"></span><div><strong>System status</strong><small>Local demo environment</small></div></div>
+      <button id="logoutBtn" class="logout-btn"><span>↪</span> Sign out</button>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button id="mobileMenu" class="mobile-menu" aria-label="Toggle menu">☰</button>
+        <div><div class="breadcrumb">RailTrack Monitor <span>/</span> <strong id="breadcrumbPage">Overview</strong></div><p class="topbar-subtitle">Railway inspection & maintenance workspace</p></div>
+        <div class="topbar-user"><div class="avatar" id="userAvatar">U</div><div><strong id="userName">User</strong><small id="userRole">Worker</small></div></div>
+      </header>
+
+      <div class="content-area">
+        <section id="page-overview" class="page">
+          <div class="page-heading heading-row"><div><p class="eyebrow">YOUR OPERATIONS AT A GLANCE</p><h1 id="welcomeTitle">Overview</h1><p class="muted">Keep track of inspections, reported defects, and repair progress.</p></div><button class="btn btn-primary" data-go="new-inspection">＋ New inspection</button></div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span>Total inspections</span><span class="stat-icon blue">▤</span></div><div id="statInspections" class="stat-value">—</div><div class="stat-foot">Inspection records submitted</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Open defects</span><span class="stat-icon amber">⚠</span></div><div id="statOpen" class="stat-value">—</div><div class="stat-foot">Awaiting resolution</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Urgent issues</span><span class="stat-icon red">!</span></div><div id="statUrgent" class="stat-value">—</div><div class="stat-foot">High or critical, not resolved</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Resolved defects</span><span class="stat-icon green">✓</span></div><div id="statResolved" class="stat-value">—</div><div class="stat-foot">Marked resolved in the system</div></article>
+          </div>
+          <div class="dashboard-grid">
+            <section class="panel"><div class="panel-heading"><div><h2>Recent defect reports</h2><p>Prioritize issues that need attention.</p></div><button class="text-btn" data-go="defects">View all →</button></div><div id="recentDefects" class="table-wrap"></div></section>
+            <section class="panel quick-panel"><div class="panel-heading"><div><h2>Quick actions</h2><p>Record work in a few steps.</p></div></div>
+              <button class="quick-action" data-go="new-inspection"><span class="quick-icon blue">▤</span><span><strong>Create inspection</strong><small>Record a track section check</small></span><b>→</b></button>
+              <button class="quick-action" data-go="new-defect"><span class="quick-icon amber">⚠</span><span><strong>Report a defect</strong><small>Add severity, photo and location</small></span><b>→</b></button>
+              <button class="quick-action" data-go="inspections"><span class="quick-icon green">◷</span><span><strong>Review inspections</strong><small>See previously submitted records</small></span><b>→</b></button>
+              <div class="safety-note"><strong>Safety note</strong><p>This prototype supports reporting and tracking only. Follow authorized railway procedures for real inspections and repairs.</p></div>
+            </section>
+          </div>
+          <section class="panel"><div class="panel-heading"><div><h2>Inspection snapshot</h2><p>Inspection records that may need follow-up.</p></div><button class="text-btn" data-go="inspections">Open inspections →</button></div><div id="recentInspections" class="table-wrap"></div></section>
+        </section>
+
+        <section id="page-inspections" class="page hidden">
+          <div class="page-heading heading-row"><div><p class="eyebrow">FIELD ACTIVITY</p><h1>Inspections</h1><p class="muted">Browse and review track inspection records.</p></div><button class="btn btn-primary" data-go="new-inspection">＋ New inspection</button></div>
+          <section class="panel"><div class="panel-heading"><div><h2>Inspection register</h2><p>Inspection status and track section details.</p></div><input id="inspectionSearch" class="search-input" placeholder="Search section or inspector…"></div><div id="inspectionTable" class="table-wrap"></div></section>
+        </section>
+
+        <section id="page-defects" class="page hidden">
+          <div class="page-heading heading-row"><div><p class="eyebrow">ISSUE MANAGEMENT</p><h1>Defect reports</h1><p class="muted">Review defects and follow each one through repair.</p></div><button class="btn btn-primary" data-go="new-defect">＋ Report defect</button></div>
+          <section class="panel"><div class="filter-row"><input id="defectSearch" class="search-input" placeholder="Search section, defect or reporter…"><select id="statusFilter" class="filter-select"><option value="">All statuses</option><option>Reported</option><option>Under Inspection</option><option>Repair in Progress</option><option>Resolved</option></select><select id="severityFilter" class="filter-select"><option value="">All severities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select></div><div id="defectTable" class="table-wrap"></div></section>
+        </section>
+
+        <section id="page-new-inspection" class="page hidden">
+          <div class="page-heading"><p class="eyebrow">FIELD ACTIVITY</p><h1>New inspection</h1><p class="muted">Enter the track section and record the inspection result.</p></div>
+          <form id="inspectionForm" class="panel form-panel">
+            <div class="form-section-title"><span class="section-number">01</span><div><h2>Inspection details</h2><p>Required details about this track inspection.</p></div></div>
+            <div class="form-grid">
+              <label>Track section number <span class="required">*</span><input name="section_number" placeholder="e.g. TR-105" maxlength="60" required></label>
+              <label>Inspection date <span class="required">*</span><input type="date" name="inspection_date" required></label>
+              <label>Inspection time <span class="required">*</span><input type="time" name="inspection_time" required></label>
+              <label>Inspection result <span class="required">*</span><select name="status" required><option value="Completed">Completed</option><option value="Requiring Attention">Requiring Attention</option></select></label>
+              <label class="full-span">Notes <textarea name="notes" rows="4" maxlength="1000" placeholder="Observations, checks performed, or follow-up required…"></textarea></label>
+            </div>
+            <div class="form-actions"><button class="btn btn-quiet" type="reset">Clear form</button><button class="btn btn-primary" type="submit">Save inspection →</button></div>
+          </form>
+        </section>
+
+        <section id="page-new-defect" class="page hidden">
+          <div class="page-heading"><p class="eyebrow">ISSUE MANAGEMENT</p><h1>Report a defect</h1><p class="muted">Describe the visible issue and add the best available location details.</p></div>
+          <form id="defectForm" class="panel form-panel">
+            <div class="form-section-title"><span class="section-number">01</span><div><h2>Defect information</h2><p>Complete the issue details. Fields marked * are required.</p></div></div>
+            <div class="form-grid">
+              <label>Track section number <span class="required">*</span><input name="section_number" placeholder="e.g. TR-105" maxlength="60" required></label>
+              <label>Link to your inspection <span class="label-hint">Optional</span><select name="inspection_id" id="inspectionLink"><option value="">No linked inspection</option></select></label>
+              <label>Defect type <span class="required">*</span><select name="defect_type" required><option value="">Choose defect type</option><option>Crack</option><option>Broken Rail</option><option>Loose Fitting</option><option>Track Misalignment</option><option>Other</option></select></label>
+              <label>Severity <span class="required">*</span><select name="severity" required><option value="">Choose severity</option><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select></label>
+              <label>Kilometer marker <span class="label-hint">Optional</span><input name="kilometer_marker" placeholder="e.g. km 125.4" maxlength="60"></label>
+              <label>Photo <span class="label-hint">JPG, PNG or WEBP • max 5 MB</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+              <label class="full-span">Defect description <span class="required">*</span><textarea name="description" rows="4" minlength="5" maxlength="2000" placeholder="Describe what you observed and the exact area affected…" required></textarea></label>
+            </div>
+            <div class="form-section-title location-title"><span class="section-number">02</span><div><h2>Location details</h2><p>Capture GPS if available, or record the kilometer marker above.</p></div></div>
+            <div class="gps-box"><div class="gps-symbol">⌖</div><div class="gps-copy"><strong>GPS coordinates</strong><p id="gpsStatus">No location captured. Browser permission is required to use GPS.</p><div class="gps-coordinates"><label>Latitude<input id="latitude" name="latitude" type="number" step="any" placeholder="Not captured"></label><label>Longitude<input id="longitude" name="longitude" type="number" step="any" placeholder="Not captured"></label></div></div><button type="button" id="captureGps" class="btn btn-outline">⌖ Capture GPS</button></div>
+            <p class="form-footnote">Only upload photographs you are authorized to use. GPS may be unavailable in some browsers or environments; the kilometer marker can be entered manually.</p>
+            <div class="form-actions"><button class="btn btn-quiet" type="reset">Clear form</button><button class="btn btn-primary" type="submit">Submit defect report →</button></div>
+          </form>
+        </section>
+      </div>
+      <footer class="app-footer"><span>RailTrack Monitor</span><span>Educational mini project • Railway safety procedures take precedence</span></footer>
+    </main>
+  </div>
+
+  <dialog id="detailDialog" class="detail-dialog"><div class="dialog-head"><div><p class="eyebrow">RECORD DETAILS</p><h2 id="dialogTitle">Defect details</h2></div><button id="closeDialog" class="close-btn" aria-label="Close">×</button></div><div id="dialogContent"></div></dialog>
+  <script src="/app.js"></script>
+</body>
+</html>

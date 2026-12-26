@@ -1,0 +1,29 @@
+{
+  "name": "railway-track-inspection-system",
+  "version": "1.0.0",
+  "description": "Railway Track Inspection and Defect Reporting System mini project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seed-dataset.js",
+    "clean-data": "node scripts/cleanup_worker_records.js",
+    "create-admin": "node scripts/create-admin.js",
+    "check": "node --check server.js && node --check public/app.js && node --check public/admin.js && node --check public/supervisor.js && node --check public/worker.js",
+    "validate": "node scripts/validate_features.js",
+    "test:isolation": "node scripts/verify-worker-isolation.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "multer": "^1.4.5-lts.1",
+    "sqlite3": "^5.1.7"
+  }
+}

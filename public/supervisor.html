@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <title>RailTrack Monitor — Regional Supervisor Hub</title>
+  <link rel="stylesheet" href="/vendor/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="portal-supervisor-body">
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Dedicated Supervisor Auth View -->
+  <section id="authView" class="auth-shell">
+    <div class="auth-art" style="background: linear-gradient(145deg, #091a30 0%, #173b6c 50%, #0d213d 100%);">
+      <div class="brand brand-light"><span class="brand-mark" style="background:#2563eb">RT</span><span>RailTrack<span class="brand-muted"> Supervisor</span></span></div>
+      <div class="auth-copy">
+        <p class="eyebrow" style="color:#60a5fa">REGIONAL SUPERVISION • LEVEL 2</p>
+        <h1>Track Operations<br><span style="color:#93c5fd">Regional Supervisor Hub</span></h1>
+        <p>Field worker oversight, inspection reviews, hazard triage, and maintenance sign-off across assigned railway divisions.</p>
+        <div class="portal-feature-pills" style="margin-top:20px; display:flex; flex-direction:column; gap:8px;">
+          <div class="feature-item" style="display:flex; align-items:center; gap:8px; font-size:13px; color:#bfdbfe;">
+            <span>✓</span> Regional Jurisdiction &amp; Worker Activity Roster
+          </div>
+          <div class="feature-item" style="display:flex; align-items:center; gap:8px; font-size:13px; color:#bfdbfe;">
+            <span>✓</span> Hazard Triage &amp; Repair Status Workflow
+          </div>
+          <div class="feature-item" style="display:flex; align-items:center; gap:8px; font-size:13px; color:#bfdbfe;">
+            <span>✓</span> Field Inspection Sign-Off &amp; Repair Verification
+          </div>
+        </div>
+      </div>
+      <div class="auth-bottom"><span class="pulse-dot" style="background:#60a5fa"></span> Supervisor Portal • Port 5502</div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-panel-inner" id="supervisorAuthPortal">
+        <div class="admin-security-badge-row">
+          <span class="admin-security-badge" style="background:#eff6ff; color:#1d4ed8; border-color:#bfdbfe;">SUPERVISORY JURISDICTION ACCESS • LEVEL 2</span>
+        </div>
+        <div class="brand brand-dark"><span class="brand-mark" style="background:#2563eb">RT</span><span>RailTrack <span style="color:#2563eb">Supervisor Portal</span></span></div>
+
+        <div class="auth-tabs" style="margin-top:14px; margin-bottom:18px;">
+          <button type="button" class="auth-tab active" data-sup-tab="login">Supervisor Sign In</button>
+          <button type="button" class="auth-tab" data-sup-tab="register">Register New Supervisor</button>
+        </div>
+
+        <!-- Supervisor Form 1: Sign In -->
+        <form id="supervisorLoginForm" class="form-stack">
+          <div>
+            <p class="eyebrow">SUPERVISORY ACCESS</p>
+            <h2>Supervisor Sign In</h2>
+            <p class="muted">Review field worker inspections, triage defect reports, and verify repairs for your assigned state.</p>
+          </div>
+
+          <!-- Regional State Division Quick Switcher -->
+          <div class="state-quick-select-block" style="background:#f4f7fb; border:1px solid #dce4ee; border-radius:10px; padding:10px 12px;">
+            <span class="preset-label" style="font-size:10px; font-weight:700; color:#5c7087;">SELECT REGIONAL DIVISION SUPERVISOR:</span>
+            <div class="chip-group" style="margin-top:7px; display:flex; flex-wrap:wrap; gap:6px;">
+              <button type="button" class="loc-chip active-state-chip" data-sup-state="Rajasthan">📍 Rajasthan</button>
+              <button type="button" class="loc-chip" data-sup-state="Maharashtra">📍 Maharashtra</button>
+              <button type="button" class="loc-chip" data-sup-state="Delhi NCR">📍 Delhi NCR</button>
+              <button type="button" class="loc-chip" data-sup-state="Karnataka">📍 Karnataka</button>
+              <button type="button" class="loc-chip" data-sup-state="Gujarat">📍 Gujarat</button>
+              <button type="button" class="loc-chip" data-sup-state="All States">🏛️ All States</button>
+            </div>
+          </div>
+
+          <label>Email address
+            <input type="email" name="email" id="supervisorLoginEmail" autocomplete="username" placeholder="supervisor.raj@railway.local" required>
+          </label>
+          <label>Password
+            <input type="password" name="password" id="supervisorLoginPassword" autocomplete="current-password" placeholder="Enter password" required>
+          </label>
+          <button type="button" class="btn btn-demo-fill" id="fillDemoSupervisorBtn">
+            ⚡ Fill Selected Supervisor Credentials
+          </button>
+          <button class="btn btn-primary btn-full" type="submit">Sign in as Supervisor <span>→</span></button>
+          <div class="portal-route-hint">
+            <span>Isolated Supervisor Port: <code>http://localhost:5502</code></span>
+          </div>
+        </form>
+
+        <!-- Supervisor Form 2: Register New Supervisor -->
+        <form id="supervisorRegisterForm" class="form-stack hidden">
+          <div>
+            <p class="eyebrow" style="color:var(--blue)">REGIONAL SUPERVISOR ONBOARDING</p>
+            <h2>Register Supervisor ID</h2>
+            <p class="muted">Create a new supervisor account assigned to your state railway division.</p>
+          </div>
+          <label>Supervisor Full Name <span class="required">*</span>
+            <input type="text" name="name" id="supRegName" minlength="2" maxlength="100" placeholder="e.g. Inspector Vikram Sharma" required>
+          </label>
+          <label>Official Work Email <span class="required">*</span>
+            <input type="email" name="email" id="supRegEmail" placeholder="e.g. vikram.sharma@railway.local" required>
+          </label>
+          <label>Supervisor Password <span class="required">*</span> <span class="label-hint">At least 8 characters</span>
+            <input type="password" name="password" id="supRegPassword" minlength="8" placeholder="Create strong password" required>
+          </label>
+          <label>Assigned State / Railway Division <span class="required">*</span>
+            <select name="state" id="supRegState" required>
+              <option value="Rajasthan">Rajasthan (North Western Railway)</option>
+              <option value="Maharashtra">Maharashtra (Central / Western)</option>
+              <option value="Delhi NCR">Delhi NCR (Northern Railway)</option>
+              <option value="Karnataka">Karnataka (South Western Railway)</option>
+              <option value="Gujarat">Gujarat (Western Railway)</option>
+              <option value="All States">All States (Central Railway Board)</option>
+            </select>
+          </label>
+          <button class="btn btn-primary btn-full" type="submit">Register Supervisor Account <span>→</span></button>
+        </form>
+
+        <p class="auth-foot">Mini-project demonstration • Port 5502 Supervisor Hub</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedicated Supervisor App View -->
+  <div id="appView" class="app-shell hidden">
+    <div id="sidebarHoverZone" class="sidebar-hover-zone" aria-hidden="true"></div>
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Main Navigation">
+      <button id="sidebarTab" class="sidebar-tab" type="button" aria-label="Toggle navigation drawer">
+        <span class="sidebar-tab-chevron">›</span>
+        <span class="sidebar-tab-text">MENU</span>
+      </button>
+
+      <div class="sidebar-header-row">
+        <div class="brand brand-light sidebar-brand"><span class="brand-mark" style="background:#2563eb">RT</span><span>RailTrack<span class="brand-muted"> Supervisor</span></span></div>
+        <button id="pinSidebarBtn" class="sidebar-pin-btn" type="button" title="Pin sidebar open">
+          <span class="pin-icon">📌</span>
+        </button>
+      </div>
+
+      <div class="workspace-label">SUPERVISORY REGION</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="supervisor-hub"><span class="nav-icon">🛡️</span> Supervisor Hub</button>
+        <button class="nav-item" data-page="state-divisions"><span class="nav-icon">📍</span> State Divisions &amp; Changes</button>
+        <button class="nav-item" data-page="inspections"><span class="nav-icon">▤</span> Inspections Register</button>
+        <button class="nav-item" data-page="defects"><span class="nav-icon">⚠</span> Defect Reports &amp; Triage <span id="navOpenCount" class="nav-count">0</span></button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="pulse-dot"></span>
+        <div><strong>Supervisor Hub (Port 5502)</strong><small id="sidebarStateLabel">Regional Division</small></div>
+      </div>
+      <button id="logoutBtn" class="logout-btn"><span>↪</span> Sign out Supervisor</button>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button id="mobileMenu" class="mobile-menu" aria-label="Toggle menu">☰</button>
+        <div>
+          <div class="breadcrumb">RailTrack Monitor <span>/</span> <strong id="breadcrumbPage">Supervisor Hub</strong></div>
+          <p class="topbar-subtitle">Regional Triage &amp; Repair Oversight</p>
+        </div>
+        <div class="topbar-portal-indicator">
+          <span class="portal-chip chip-supervisor" id="topbarPortalChip">🛡️ Supervisor Hub</span>
+        </div>
+        <div class="topbar-user">
+          <div class="avatar" id="userAvatar" style="background:#dbeafe; color:#1e40af;">SP</div>
+          <div><strong id="userName">Supervisor</strong><small id="userRole">Regional Supervisor</small></div>
+        </div>
+      </header>
+
+      <div class="content-area">
+        <!-- PAGE 1: Supervisor Hub -->
+        <section id="page-supervisor-hub" class="page">
+          <!-- Regional Division Jurisdiction Banner -->
+          <div class="division-jurisdiction-banner">
+            <span class="division-icon">🛡️</span>
+            <div class="division-text">
+              <strong id="supJurisdictionTitle">Regional Jurisdiction: Rajasthan Division</strong>
+              <small id="supJurisdictionDesc">Viewing track defect reports, triage queues, and worker checks for your assigned division.</small>
+            </div>
+            <div style="margin-left:auto;">
+              <button class="btn btn-outline btn-sm" id="refreshSupHubBtn">↻ Refresh Hub</button>
+            </div>
+          </div>
+
+          <div class="stat-grid" style="margin-bottom:20px;">
+            <article class="stat-card">
+              <div class="stat-top"><span>Division Field Workers</span><span class="stat-icon blue">👷</span></div>
+              <div id="supStatWorkers" class="stat-value">—</div>
+              <div class="stat-foot">Assigned in your division</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Track Inspections</span><span class="stat-icon green">▤</span></div>
+              <div id="supStatInspections" class="stat-value">—</div>
+              <div class="stat-foot">Logged in state division</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Pending Triage</span><span class="stat-icon amber">⚠</span></div>
+              <div id="supStatOpenDefects" class="stat-value">—</div>
+              <div class="stat-foot">Open hazards awaiting repair</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Under Repair</span><span class="stat-icon blue">🔧</span></div>
+              <div id="supStatRepairs" class="stat-value">—</div>
+              <div class="stat-foot">In progress on tracks</div>
+            </article>
+          </div>
+
+          <!-- State Divisions Overview & Changes Required Grid -->
+          <section class="panel" style="margin-bottom:20px;">
+            <div class="panel-heading">
+              <div>
+                <h2>State Divisions &amp; Maintenance Urgency Breakdown</h2>
+                <p>Shows assigned inspections and defect reports per state — states with more changes required appear first.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" data-go="state-divisions">Detailed State Section →</button>
+            </div>
+            <div id="supHubStateBreakdown" class="state-divisions-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:14px; padding:16px;"></div>
+          </section>
+
+          <!-- Active Field Workers in Division -->
+          <section class="panel" style="margin-bottom:20px;">
+            <div class="panel-heading">
+              <div>
+                <h2>Field Inspection Workers in Division</h2>
+                <p>Team members logging checks and defects in your sector</p>
+              </div>
+            </div>
+            <div id="supWorkerRoster" class="worker-roster-grid"></div>
+          </section>
+
+          <!-- Defect Triage Queue -->
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Defect Triage &amp; Verification Queue</h2>
+                <p>Click any defect report to update repair status and enter engineering remarks.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" data-go="defects">Full Register →</button>
+            </div>
+            <div id="supTriageList" class="table-responsive"></div>
+          </section>
+        </section>
+
+        <!-- PAGE 2: Dedicated State Divisions & Changes Required Section -->
+        <section id="page-state-divisions" class="page hidden">
+          <div class="page-heading heading-row">
+            <div>
+              <p class="eyebrow" style="color:var(--blue)">REGIONAL ASSIGNMENTS &amp; URGENCY</p>
+              <h1>State Divisions — Reports &amp; Changes Required</h1>
+              <p class="muted">Particular section for each state in which reports and inspections are assigned to easily identify where changes are most needed.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" id="refreshSupStatesBtn">↻ Refresh States</button>
+          </div>
+
+          <!-- Urgency summary banner -->
+          <div class="alert-box" id="supUrgencySummary" style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:14px 18px; margin-bottom:20px; display:flex; align-items:center; justify-content:space-between; gap:16px;">
+            <div>
+              <strong style="color:#1d4ed8; font-size:14px;">State Maintenance Priority Ranking</strong>
+              <p style="margin:2px 0 0; font-size:12px; color:#475569;">States are sorted by pending critical hazards, open defects, and inspections requiring attention.</p>
+            </div>
+            <div id="supHighestUrgencyBadge" class="badge badge-critical" style="font-size:12px; padding:6px 12px;">Top Priority: Rajasthan</div>
+          </div>
+
+          <div id="supDetailedStateCards" style="display:flex; flex-direction:column; gap:18px;"></div>
+        </section>
+
+        <!-- PAGE 3: Inspections Register -->
+        <section id="page-inspections" class="page hidden">
+          <div class="page-heading heading-row">
+            <div><h1>Inspections Register</h1><p class="muted">Review logged inspection reports in your jurisdiction.</p></div>
+          </div>
+          <div class="filter-bar">
+            <input type="search" id="inspectionSearch" placeholder="Search track sections, inspectors...">
+            <select id="inspectionStateFilter" class="filter-select">
+              <option value="">All State Divisions</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Gujarat">Gujarat</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="West Bengal">West Bengal</option>
+              <option value="Tamil Nadu">Tamil Nadu</option>
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
+              <option value="Bihar">Bihar</option>
+            </select>
+            <select id="inspectionStatusFilter" class="filter-select">
+              <option value="">All Statuses</option>
+              <option value="Completed">Completed</option>
+              <option value="Requiring Attention">Requiring Attention</option>
+            </select>
+          </div>
+          <div class="table-responsive" id="inspectionTable"></div>
+        </section>
+
+        <!-- PAGE 4: Defect Reports -->
+        <section id="page-defects" class="page hidden">
+          <div class="page-heading heading-row">
+            <div><h1>Defect Reports &amp; Maintenance Triage</h1><p class="muted">Review reports, dispatch repairs, and sign off verified fixes.</p></div>
+            <div class="view-toggle-row">
+              <button type="button" class="btn btn-sm btn-outline active" data-defects-view="table">📋 Table View</button>
+              <button type="button" class="btn btn-sm btn-outline" data-defects-view="map">🗺️ GIS Map View</button>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <input type="search" id="defectSearch" placeholder="Search defect, section...">
+            <select id="defectStateFilter" class="filter-select">
+              <option value="">All State Divisions</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Gujarat">Gujarat</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="West Bengal">West Bengal</option>
+              <option value="Tamil Nadu">Tamil Nadu</option>
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
+              <option value="Bihar">Bihar</option>
+            </select>
+            <select id="statusFilter" class="filter-select">
+              <option value="">All Statuses</option>
+              <option value="Reported">Reported</option>
+              <option value="Under Inspection">Under Inspection</option>
+              <option value="Repair in Progress">Repair in Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+            <select id="severityFilter" class="filter-select">
+              <option value="">All Severities</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div id="defectsMapWrap" class="hidden" style="margin-bottom:16px;">
+            <div id="networkDefectsMap" class="network-map-container"></div>
+          </div>
+          <div class="table-responsive" id="defectTable"></div>
+        </section>
+      </div>
+      <footer class="app-footer"><span>RailTrack Monitor • Port 5502 Regional Supervisor Hub</span></footer>
+    </main>
+  </div>
+
+  <dialog id="detailDialog" class="detail-dialog">
+    <div class="dialog-head">
+      <div><p class="eyebrow">DEFECT STATUS REVIEW</p><h2 id="dialogTitle">Defect details</h2></div>
+      <button id="closeDialog" class="close-btn" aria-label="Close">×</button>
+    </div>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <script src="/vendor/leaflet.js"></script>
+  <script src="/supervisor.js"></script>
+</body>
+</html>

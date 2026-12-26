@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#16845c">
+  <title>RailTrack Monitor — Track Worker Workspace</title>
+  <link rel="stylesheet" href="/vendor/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="portal-worker-body">
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Dedicated Worker Auth View -->
+  <section id="authView" class="auth-shell">
+    <div class="auth-art" style="background: linear-gradient(145deg, #071e16 0%, #114232 50%, #061812 100%);">
+      <div class="brand brand-light"><span class="brand-mark" style="background:#16845c">RT</span><span>RailTrack<span class="brand-muted"> Field Operations</span></span></div>
+      <div class="auth-copy">
+        <p class="eyebrow" style="color:#6ee7b7">FIELD OPERATIONS • LEVEL 1</p>
+        <h1>Track Inspection<br><span style="color:#a7f3d0">Worker Operations Portal</span></h1>
+        <p>Log track section assessments, capture GPS coordinates, upload defect photography, and report critical hazards from the field.</p>
+        <div class="portal-feature-pills" style="margin-top:20px; display:flex; flex-direction:column; gap:8px;">
+          <div class="feature-item" style="display:flex; align-items:center; gap:8px; font-size:13px; color:#d1fae5;">
+            <span>✓</span> Daily Track Walk-Through Logging
+          </div>
+          <div class="feature-item" style="display:flex; align-items:center; gap:8px; font-size:13px; color:#d1fae5;">
+            <span>✓</span> Real-Time GPS &amp; Defect Photo Upload
+          </div>
+          <div class="feature-item" style="display:flex; align-items:center; gap:8px; font-size:13px; color:#d1fae5;">
+            <span>✓</span> Immediate Hazard Escalation to Division
+          </div>
+        </div>
+      </div>
+      <div class="auth-bottom"><span class="pulse-dot" style="background:#6ee7b7"></span> Worker Portal • Port 5503</div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-panel-inner" id="workerAuthPortal">
+        <div class="admin-security-badge-row">
+          <span class="admin-security-badge" style="background:#ecfdf5; color:#065f46; border-color:#a7f3d0;">FIELD CREW ACCESS • LEVEL 1</span>
+        </div>
+        <div class="brand brand-dark"><span class="brand-mark" style="background:#16845c">RT</span><span>RailTrack <span style="color:#16845c">Worker Portal</span></span></div>
+
+        <div class="auth-tabs" style="margin-top:14px; margin-bottom:18px;">
+          <button type="button" class="auth-tab active" data-worker-tab="login">Sign in</button>
+          <button type="button" class="auth-tab" data-worker-tab="register">Create Worker Account</button>
+        </div>
+
+        <!-- Worker Form 1: Sign In -->
+        <form id="workerLoginForm" class="form-stack">
+          <div>
+            <p class="eyebrow">FIELD OPERATIONS</p>
+            <h2>Worker Sign In</h2>
+            <p class="muted">Access your railway track inspections and defect reports.</p>
+          </div>
+          <label>Email address
+            <input type="email" name="email" id="workerLoginEmail" autocomplete="username" placeholder="worker@railway.local" required>
+          </label>
+          <label>Password
+            <input type="password" name="password" id="workerLoginPassword" autocomplete="current-password" placeholder="Enter password" required>
+          </label>
+          <button type="button" class="btn btn-demo-fill" id="fillDemoWorkerBtn" style="border-color:#16845c88; color:#16845c; background:#ecfdf5;">
+            ⚡ Fill Demo Worker (worker@railway.local)
+          </button>
+          <button class="btn btn-primary btn-full" type="submit" style="background:#16845c;">Sign in as Worker <span>→</span></button>
+          <div class="portal-route-hint">
+            <span>Isolated Worker Port: <code>http://localhost:5503</code></span>
+          </div>
+        </form>
+
+        <!-- Worker Form 2: Register -->
+        <form id="workerRegisterForm" class="form-stack hidden">
+          <div>
+            <p class="eyebrow">NEW REGISTRATION</p>
+            <h2>Create a worker account</h2>
+            <p class="muted">New registrations receive worker credentials to log track checks in the field.</p>
+          </div>
+          <label>Full name
+            <input type="text" name="name" minlength="2" maxlength="100" autocomplete="name" placeholder="e.g. Ramesh Patel" required>
+          </label>
+          <label>Email address
+            <input type="email" name="email" autocomplete="email" placeholder="e.g. ramesh@railway.local" required>
+          </label>
+          <label>Password <span class="label-hint">At least 8 characters</span>
+            <input type="password" name="password" minlength="8" autocomplete="new-password" placeholder="Choose a secure password" required>
+          </label>
+          <label>Assigned State Division <span class="required">*</span>
+            <select name="state" required>
+              <option value="Rajasthan">Rajasthan Division</option>
+              <option value="Maharashtra">Maharashtra Division</option>
+              <option value="Delhi NCR">Delhi NCR Division</option>
+              <option value="Karnataka">Karnataka Division</option>
+              <option value="Gujarat">Gujarat Division</option>
+              <option value="Uttar Pradesh">Uttar Pradesh Division</option>
+              <option value="West Bengal">West Bengal Division</option>
+              <option value="Tamil Nadu">Tamil Nadu Division</option>
+              <option value="Madhya Pradesh">Madhya Pradesh Division</option>
+              <option value="Bihar">Bihar Division</option>
+            </select>
+          </label>
+          <button class="btn btn-primary btn-full" type="submit" style="background:#16845c;">Create worker account <span>→</span></button>
+        </form>
+
+        <p class="auth-foot">Mini-project demonstration • Port 5503 Worker Portal</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedicated Worker App View -->
+  <div id="appView" class="app-shell hidden">
+    <div id="sidebarHoverZone" class="sidebar-hover-zone" aria-hidden="true"></div>
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Main Navigation">
+      <button id="sidebarTab" class="sidebar-tab" type="button" aria-label="Toggle navigation drawer">
+        <span class="sidebar-tab-chevron">›</span>
+        <span class="sidebar-tab-text">MENU</span>
+      </button>
+
+      <div class="sidebar-header-row">
+        <div class="brand brand-light sidebar-brand"><span class="brand-mark" style="background:#16845c">RT</span><span>RailTrack<span class="brand-muted"> Field</span></span></div>
+        <button id="pinSidebarBtn" class="sidebar-pin-btn" type="button" title="Pin sidebar open">
+          <span class="pin-icon">📌</span>
+        </button>
+      </div>
+
+      <div class="workspace-label">FIELD OPERATIONS</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-item" data-page="new-inspection"><span class="nav-icon">＋</span> New Inspection</button>
+        <button class="nav-item" data-page="new-defect"><span class="nav-icon">⊕</span> Report Defect</button>
+        <button class="nav-item" data-page="inspections"><span class="nav-icon">▤</span> Inspections</button>
+        <button class="nav-item" data-page="defects"><span class="nav-icon">⚠</span> Defect Reports <span id="navOpenCount" class="nav-count">0</span></button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="pulse-dot"></span>
+        <div><strong>Worker Portal (Port 5503)</strong><small>Field Operations</small></div>
+      </div>
+      <button id="logoutBtn" class="logout-btn"><span>↪</span> Sign out Worker</button>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button id="mobileMenu" class="mobile-menu" aria-label="Toggle menu">☰</button>
+        <div>
+          <div class="breadcrumb">RailTrack Monitor <span>/</span> <strong id="breadcrumbPage">Overview</strong></div>
+          <p class="topbar-subtitle">Track Worker Inspection Workspace</p>
+        </div>
+        <div class="topbar-portal-indicator">
+          <span class="portal-chip chip-worker">👷 Worker Portal</span>
+        </div>
+        <div class="topbar-user">
+          <div class="avatar" id="userAvatar" style="background:#d1fae5; color:#065f46;">WK</div>
+          <div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <strong id="userName">Worker</strong>
+              <span id="workerStateBadge" class="badge" style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-size:11px;">📍 Rajasthan Division</span>
+            </div>
+            <small id="userRole">Field Track Worker</small>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-area">
+        <!-- PAGE 1: Overview -->
+        <section id="page-overview" class="page">
+          <div class="page-heading heading-row">
+            <div>
+              <p class="eyebrow" id="userDivisionEyebrow">FIELD OPERATIONS</p>
+              <h1 id="welcomeTitle">Welcome to Track Inspection</h1>
+              <p class="muted">Inspection workspace for track safety and defect triage in <strong id="overviewDivisionText">Rajasthan Division</strong>.</p>
+            </div>
+            <button class="btn btn-primary" data-go="new-inspection" style="background:#16845c;">+ New Inspection</button>
+          </div>
+
+          <div class="stat-grid">
+            <article class="stat-card">
+              <div class="stat-top"><span>Total inspections</span><span class="stat-icon blue">▤</span></div>
+              <div id="statInspections" class="stat-value">0</div>
+              <div class="stat-foot">Logged across sections</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Open defects</span><span class="stat-icon amber">⚠</span></div>
+              <div id="statOpen" class="stat-value">0</div>
+              <div class="stat-foot">Pending repair verification</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Urgent issues</span><span class="stat-icon red">!</span></div>
+              <div id="statUrgent" class="stat-value">0</div>
+              <div class="stat-foot">High &amp; critical severity</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Resolved defects</span><span class="stat-icon green">✓</span></div>
+              <div id="statResolved" class="stat-value">0</div>
+              <div class="stat-foot">Repairs signed off</div>
+            </article>
+          </div>
+
+          <div class="dashboard-split" style="margin-top:20px;">
+            <section class="panel">
+              <div class="panel-heading">
+                <div><h2>Recent Inspections</h2><p>Latest checks recorded</p></div>
+                <button class="table-link" data-go="inspections">View all →</button>
+              </div>
+              <div id="recentInspections" class="table-responsive"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading">
+                <div><h2>Recent Defects</h2><p>Active issues under follow-up</p></div>
+                <button class="table-link" data-go="defects">View all →</button>
+              </div>
+              <div id="recentDefects" class="table-responsive"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- PAGE 2: New Inspection -->
+        <section id="page-new-inspection" class="page hidden">
+          <div class="page-heading">
+            <p class="eyebrow">FIELD ASSESSMENT</p>
+            <h1>Record track inspection</h1>
+            <p class="muted">Log your daily or routine walk-through inspection results.</p>
+          </div>
+          <form id="inspectionForm" class="card-form form-stack" style="max-width:680px;">
+            <div class="form-row">
+              <label>Track section <span class="required">*</span>
+                <input type="text" name="section_number" placeholder="e.g. Udaipur-Rana Pratap Nagar or Mumbai-Thane" required>
+              </label>
+              <label>State Division <span class="required">*</span>
+                <select name="state" id="inspectionState" required>
+                  <option value="Rajasthan">📍 Rajasthan Division</option>
+                  <option value="Maharashtra">📍 Maharashtra Division</option>
+                  <option value="Delhi NCR">📍 Delhi NCR Division</option>
+                  <option value="Karnataka">📍 Karnataka Division</option>
+                  <option value="Gujarat">📍 Gujarat Division</option>
+                  <option value="Uttar Pradesh">📍 Uttar Pradesh Division</option>
+                  <option value="West Bengal">📍 West Bengal Division</option>
+                  <option value="Tamil Nadu">📍 Tamil Nadu Division</option>
+                  <option value="Madhya Pradesh">📍 Madhya Pradesh Division</option>
+                  <option value="Bihar">📍 Bihar Division</option>
+                  <option value="Telangana">📍 Telangana Division</option>
+                  <option value="Punjab">📍 Punjab Division</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Date <span class="required">*</span>
+                <input type="date" name="inspection_date" required>
+              </label>
+              <label>Time <span class="required">*</span>
+                <input type="time" name="inspection_time" required>
+              </label>
+            </div>
+            <label>Inspection outcome <span class="required">*</span>
+              <select name="status" required>
+                <option value="Completed">Completed — No major defect detected</option>
+                <option value="Requiring Attention">Requiring Attention — Issue observed</option>
+              </select>
+            </label>
+            <label>General notes
+              <textarea name="notes" rows="4" placeholder="Record weather conditions, ballast quality, sleeper integrity..."></textarea>
+            </label>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" style="background:#16845c;">Save inspection log →</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- PAGE 3: Report Defect -->
+        <section id="page-new-defect" class="page hidden">
+          <div class="page-heading">
+            <p class="eyebrow" style="color:var(--amber)">CRITICAL HAZARD REPORT</p>
+            <h1>Report a track defect</h1>
+            <p class="muted">Submit photo evidence, severity rating, and location data to the supervisory queue.</p>
+          </div>
+          <form id="defectForm" class="card-form form-stack" style="max-width:760px;">
+            <label>Linked inspection (Optional)
+              <select name="inspection_id" id="inspectionLink">
+                <option value="">No linked inspection</option>
+              </select>
+            </label>
+            <div class="form-row">
+              <label>Track section <span class="required">*</span>
+                <input type="text" name="section_number" id="defectSection" placeholder="e.g. Mavli Jn - Fatehnagar" required>
+              </label>
+              <label>State Division <span class="required">*</span>
+                <select name="state" id="defectState" required>
+                  <option value="Rajasthan">📍 Rajasthan Division</option>
+                  <option value="Maharashtra">📍 Maharashtra Division</option>
+                  <option value="Delhi NCR">📍 Delhi NCR Division</option>
+                  <option value="Karnataka">📍 Karnataka Division</option>
+                  <option value="Gujarat">📍 Gujarat Division</option>
+                  <option value="Uttar Pradesh">📍 Uttar Pradesh Division</option>
+                  <option value="West Bengal">📍 West Bengal Division</option>
+                  <option value="Tamil Nadu">📍 Tamil Nadu Division</option>
+                  <option value="Madhya Pradesh">📍 Madhya Pradesh Division</option>
+                  <option value="Bihar">📍 Bihar Division</option>
+                  <option value="Telangana">📍 Telangana Division</option>
+                  <option value="Punjab">📍 Punjab Division</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Defect type <span class="required">*</span>
+                <select name="defect_type" required>
+                  <option value="Rail Crack">Rail Crack</option>
+                  <option value="Broken Sleeper">Broken Sleeper</option>
+                  <option value="Misalignment">Misalignment</option>
+                  <option value="Loose Fastenings">Loose Fastenings</option>
+                  <option value="Ballast Deficiency">Ballast Deficiency</option>
+                  <option value="Weld Fracture">Weld Fracture</option>
+                  <option value="Other">Other track anomaly</option>
+                </select>
+              </label>
+              <label>Severity level <span class="required">*</span>
+                <select name="severity" required>
+                  <option value="Low">Low — Minor degradation</option>
+                  <option value="Medium">Medium — Scheduled repair required</option>
+                  <option value="High">High — Immediate maintenance</option>
+                  <option value="Critical">Critical — Speed restriction / track closure</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Kilometer marker
+                <input type="text" name="kilometer_marker" placeholder="e.g. KM 42.6">
+              </label>
+              <label>Location name / Destination
+                <input type="text" name="location_name" id="defectLocationName" placeholder="e.g. Near Bridge #14, Udaipur Division">
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Latitude
+                <input type="number" step="any" name="latitude" id="defectLat" placeholder="e.g. 24.5854">
+              </label>
+              <label>Longitude
+                <input type="number" step="any" name="longitude" id="defectLng" placeholder="e.g. 73.7125">
+              </label>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btnUseGps" style="margin-bottom:12px;">📍 Capture Device GPS Coordinates</button>
+            <label>Photo evidence
+              <input type="file" name="photo" id="defectPhotoInput" accept="image/jpeg,image/png,image/webp">
+            </label>
+            <label>Detailed description <span class="required">*</span>
+              <textarea name="description" rows="4" placeholder="Describe fissure width, vibration under load, immediate danger level..." required></textarea>
+            </label>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" style="background:#16845c;">Submit defect report →</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- PAGE 4: Inspections List -->
+        <section id="page-inspections" class="page hidden">
+          <div class="page-heading heading-row">
+            <div><h1>Inspections Register</h1><p class="muted">Track inspection checks you have submitted.</p></div>
+            <button class="btn btn-primary btn-sm" data-go="new-inspection" style="background:#16845c;">+ New Inspection</button>
+          </div>
+          <div class="filter-bar">
+            <input type="search" id="inspectionSearch" placeholder="Search sections, notes...">
+            <select id="inspectionStateFilter" class="filter-select">
+              <option value="">All State Divisions</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Gujarat">Gujarat</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="West Bengal">West Bengal</option>
+              <option value="Tamil Nadu">Tamil Nadu</option>
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
+              <option value="Bihar">Bihar</option>
+            </select>
+            <select id="inspectionStatusFilter" class="filter-select">
+              <option value="">All Statuses</option>
+              <option value="Completed">Completed</option>
+              <option value="Requiring Attention">Requiring Attention</option>
+            </select>
+          </div>
+          <div class="table-responsive" id="inspectionTable"></div>
+        </section>
+
+        <!-- PAGE 5: Defect Reports List -->
+        <section id="page-defects" class="page hidden">
+          <div class="page-heading heading-row">
+            <div><h1>Defect Reports</h1><p class="muted">Track defects filed and status updates from supervisors.</p></div>
+            <button class="btn btn-primary btn-sm" data-go="new-defect" style="background:#16845c;">+ Report Defect</button>
+          </div>
+          <div class="filter-bar">
+            <input type="search" id="defectSearch" placeholder="Search defects, sections...">
+            <select id="defectStateFilter" class="filter-select">
+              <option value="">All State Divisions</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Gujarat">Gujarat</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="West Bengal">West Bengal</option>
+              <option value="Tamil Nadu">Tamil Nadu</option>
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
+              <option value="Bihar">Bihar</option>
+            </select>
+            <select id="statusFilter" class="filter-select">
+              <option value="">All Statuses</option>
+              <option value="Reported">Reported</option>
+              <option value="Under Inspection">Under Inspection</option>
+              <option value="Repair in Progress">Repair in Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+            <select id="severityFilter" class="filter-select">
+              <option value="">All Severities</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div class="table-responsive" id="defectTable"></div>
+        </section>
+      </div>
+      <footer class="app-footer"><span>RailTrack Monitor • Port 5503 Track Worker Portal</span></footer>
+    </main>
+  </div>
+
+  <dialog id="detailDialog" class="detail-dialog">
+    <div class="dialog-head">
+      <div><p class="eyebrow">RECORD DETAILS</p><h2 id="dialogTitle">Defect details</h2></div>
+      <button id="closeDialog" class="close-btn" aria-label="Close">×</button>
+    </div>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <script src="/vendor/leaflet.js"></script>
+  <script src="/worker.js"></script>
+</body>
+</html>

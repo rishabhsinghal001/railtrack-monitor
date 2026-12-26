@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#c53e4a">
+  <title>RailTrack Monitor — Administrator Command Center</title>
+  <link rel="stylesheet" href="/vendor/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="portal-admin-body">
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Dedicated Admin Auth View -->
+  <section id="authView" class="auth-shell">
+    <div class="auth-art" style="background: linear-gradient(145deg, #18090b 0%, #301115 50%, #160709 100%);">
+      <div class="brand brand-light"><span class="brand-mark" style="background:#c53e4a">RT</span><span>RailTrack<span class="brand-muted"> Master Console</span></span></div>
+      <div class="auth-copy">
+        <p class="eyebrow" style="color:#f87171">RESTRICTED GOVERNANCE • LEVEL 3</p>
+        <h1>System Administration<br><span style="color:#fca5a5">National Command Center</span></h1>
+        <p>National rail safety governance, user provisioning, immutable audit trails, and multi-division oversight.</p>
+        <div class="portal-feature-pills" style="margin-top:20px; display:flex; flex-direction:column; gap:8px;">
+          <div class="feature-item" style="display:flex; align-items:center; gap:8px; font-size:13px; color:#fecaca;">
+            <span>✓</span> User Role Provisioning &amp; Regional State Assignment
+          </div>
+          <div class="feature-item" style="display:flex; align-items:center; gap:8px; font-size:13px; color:#fecaca;">
+            <span>✓</span> System-Wide KPI Analytics &amp; National Audit Logs
+          </div>
+          <div class="feature-item" style="display:flex; align-items:center; gap:8px; font-size:13px; color:#fecaca;">
+            <span>✓</span> Division Governance &amp; Security Enforcement
+          </div>
+        </div>
+      </div>
+      <div class="auth-bottom"><span class="pulse-dot" style="background:#f87171"></span> Master Administration Portal • Port 5501</div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-panel-inner" id="adminAuthPortal">
+        <div class="admin-security-badge-row">
+          <span class="admin-security-badge">RESTRICTED ACCESS • LEVEL 3 ADMINISTRATOR</span>
+        </div>
+        <div class="brand brand-dark"><span class="brand-mark" style="background:#c53e4a">RT</span><span>RailTrack <span style="color:#c53e4a">Admin Gateway</span></span></div>
+
+        <!-- Admin Gateway Tabs: Sign In vs Register Personal Admin ID -->
+        <div class="auth-tabs" style="margin-top:14px; margin-bottom:20px;">
+          <button type="button" class="auth-tab active" data-admin-tab-toggle="login">Admin Sign In</button>
+          <button type="button" class="auth-tab" data-admin-tab-toggle="register">Register Personal Admin ID</button>
+        </div>
+
+        <!-- Admin Form 1: Sign In -->
+        <form id="adminLoginForm" class="form-stack">
+          <div>
+            <p class="eyebrow" style="color:#c53e4a">SYSTEM GOVERNANCE</p>
+            <h2>Administrator Sign In</h2>
+            <p class="muted">Access master command controls, audit trails, and personnel administration.</p>
+          </div>
+          <label>Administrator Email
+            <input type="email" name="email" id="adminLoginEmail" autocomplete="username" placeholder="admin@railway.local" required>
+          </label>
+          <label>Administrator Password
+            <input type="password" name="password" id="adminLoginPassword" autocomplete="current-password" placeholder="Enter admin password" required>
+          </label>
+          <button type="button" class="btn btn-demo-fill admin-demo-fill" id="fillDemoAdminBtn">
+            ⚡ Fill Demo Administrator (admin@railway.local)
+          </button>
+          <button class="btn btn-primary btn-full" style="background:#c53e4a; box-shadow:0 5px 12px rgba(197,62,74,0.25);" type="submit">
+            Enter Admin Dashboard <span>→</span>
+          </button>
+          <div class="portal-route-hint">
+            <span>Isolated Admin Port: <code>http://localhost:5501</code></span>
+          </div>
+          <div class="admin-warning-box">
+            <span class="warning-icon">⚠</span>
+            <p>This master gateway is restricted to authorized railway system administrators. All access attempts and session commands are logged to the immutable audit stream.</p>
+          </div>
+        </form>
+
+        <!-- Admin Form 2: Register Personal Admin ID -->
+        <form id="adminRegisterForm" class="form-stack hidden">
+          <div>
+            <p class="eyebrow" style="color:#c53e4a">ADMINISTRATOR PROVISIONING</p>
+            <h2>Create Personal Admin ID</h2>
+            <p class="muted">Register personal Level-3 administrator credentials with full master privileges across all states.</p>
+          </div>
+          <label>Full Administrative Name <span class="required">*</span>
+            <input type="text" name="name" id="adminRegName" minlength="2" maxlength="100" placeholder="e.g. Chief Engineer / Your Name" required>
+          </label>
+          <label>Official Work Email <span class="required">*</span>
+            <input type="email" name="email" id="adminRegEmail" placeholder="e.g. your_name@railway.local" required>
+          </label>
+          <label>Admin Password <span class="required">*</span> <span class="label-hint">At least 8 characters</span>
+            <input type="password" name="password" id="adminRegPassword" minlength="8" placeholder="Create strong admin password" required>
+          </label>
+          <label>Master Passkey <span class="label-hint">Preset security authorization key</span>
+            <input type="text" name="passkey" id="adminRegPasskey" value="RAILWAY-ADMIN-2026" placeholder="RAILWAY-ADMIN-2026">
+          </label>
+          <button class="btn btn-primary btn-full" style="background:#c53e4a; box-shadow:0 5px 12px rgba(197,62,74,0.25);" type="submit">
+            Create Master Admin ID <span>→</span>
+          </button>
+        </form>
+
+        <p class="auth-foot">Mini-project demonstration • Port 5501 Administrator Console</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedicated Admin App View -->
+  <div id="appView" class="app-shell hidden">
+    <div id="sidebarHoverZone" class="sidebar-hover-zone" aria-hidden="true"></div>
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Main Navigation">
+      <button id="sidebarTab" class="sidebar-tab" type="button" aria-label="Toggle navigation drawer">
+        <span class="sidebar-tab-chevron">›</span>
+        <span class="sidebar-tab-text">MENU</span>
+      </button>
+
+      <div class="sidebar-header-row">
+        <div class="brand brand-light sidebar-brand"><span class="brand-mark" style="background:#c53e4a">RT</span><span>RailTrack<span class="brand-muted"> Admin</span></span></div>
+        <button id="pinSidebarBtn" class="sidebar-pin-btn" type="button" title="Pin sidebar open">
+          <span class="pin-icon">📌</span>
+        </button>
+      </div>
+
+      <div class="workspace-label">GOVERNANCE CONSOLE</div>
+      <nav class="side-nav">
+        <button class="nav-item active" id="navAdminDashboard" data-page="admin-dashboard"><span class="nav-icon">📊</span> Command Center</button>
+        <button class="nav-item" id="navAdminStateMaintenance" data-page="state-maintenance"><span class="nav-icon">📍</span> State Divisions & Changes</button>
+        <button class="nav-item" id="navAdminCenter" data-page="admin-center"><span class="nav-icon">⚙️</span> Master Audit & Users</button>
+        <button class="nav-item" data-page="supervisor-hub"><span class="nav-icon">🛡️</span> Supervisor Hub Oversight</button>
+        <button class="nav-item" data-page="inspections"><span class="nav-icon">▤</span> Inspections Register</button>
+        <button class="nav-item" data-page="defects"><span class="nav-icon">⚠</span> Defect Reports <span id="navOpenCount" class="nav-count">0</span></button>
+      </nav>
+
+      <div class="sidebar-note" style="border-left-color:#c53e4a;">
+        <span class="pulse-dot" style="background:#c53e4a"></span>
+        <div><strong>Admin Center (Port 5501)</strong><small>Level-3 Governance</small></div>
+      </div>
+      <button id="logoutBtn" class="logout-btn"><span>↪</span> Sign out Admin</button>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button id="mobileMenu" class="mobile-menu" aria-label="Toggle menu">☰</button>
+        <div>
+          <div class="breadcrumb">RailTrack Monitor <span>/</span> <strong id="breadcrumbPage">Administrator Master Dashboard</strong></div>
+          <p class="topbar-subtitle">Level-3 Administrator Command Center</p>
+        </div>
+        <div class="topbar-portal-indicator">
+          <span class="portal-chip chip-admin">🔒 Administrator Portal</span>
+        </div>
+        <div class="topbar-user">
+          <div class="avatar" id="userAvatar" style="background:#fee2e2; color:#b91c1c;">AD</div>
+          <div><strong id="userName">Administrator</strong><small id="userRole">Level-3 Administrator</small></div>
+        </div>
+      </header>
+
+      <div class="content-area">
+        <!-- PAGE 1: Admin Master Command Dashboard -->
+        <section id="page-admin-dashboard" class="page">
+          <div class="page-heading heading-row">
+            <div>
+              <p class="eyebrow" style="color:#c53e4a">RESTRICTED SYSTEM ACCESS • LEVEL 3</p>
+              <h1>Administrator Master Dashboard</h1>
+              <p class="muted">Centralized command view of all track inspections, field workers, regional supervisor triage, and audit streams.</p>
+            </div>
+            <div class="heading-actions-bar">
+              <select id="adminDashboardStateFilter" class="filter-select" style="min-width: 240px; font-weight:700;">
+                <option value="All States">🏛️ All States (National Network)</option>
+                <option value="Rajasthan">📍 Rajasthan</option>
+                <option value="Maharashtra">📍 Maharashtra</option>
+                <option value="Delhi NCR">📍 Delhi NCR</option>
+                <option value="Karnataka">📍 Karnataka</option>
+                <option value="Gujarat">📍 Gujarat</option>
+                <option value="Uttar Pradesh">📍 Uttar Pradesh</option>
+                <option value="West Bengal">📍 West Bengal</option>
+                <option value="Tamil Nadu">📍 Tamil Nadu</option>
+                <option value="Madhya Pradesh">📍 Madhya Pradesh</option>
+                <option value="Bihar">📍 Bihar</option>
+              </select>
+              <button class="btn btn-outline" id="refreshAdminDashBtn">↻ Refresh Command Center</button>
+              <button class="btn btn-primary" data-go="admin-center" style="background:#c53e4a;">⚙️ Master Audit & Users →</button>
+            </div>
+          </div>
+
+          <!-- Admin Executive Command KPIs -->
+          <div class="stat-grid">
+            <article class="stat-card" style="border-top:3px solid #c53e4a;">
+              <div class="stat-top"><span>System Personnel</span><span class="stat-icon red">👥</span></div>
+              <div id="dashStatUsers" class="stat-value">—</div>
+              <div class="stat-foot" id="dashStatUsersFoot">Workers, Supervisors & Admins</div>
+            </article>
+            <article class="stat-card" style="border-top:3px solid var(--blue);">
+              <div class="stat-top"><span>Total Track Inspections</span><span class="stat-icon blue">▤</span></div>
+              <div id="dashStatInspections" class="stat-value">—</div>
+              <div class="stat-foot">Submitted across railway network</div>
+            </article>
+            <article class="stat-card" style="border-top:3px solid var(--amber);">
+              <div class="stat-top"><span>Open Track Defects</span><span class="stat-icon amber">⚠</span></div>
+              <div id="dashStatDefects" class="stat-value">—</div>
+              <div class="stat-foot" id="dashStatDefectsFoot">Requiring repair & verification</div>
+            </article>
+            <article class="stat-card" style="border-top:3px solid var(--green);">
+              <div class="stat-top"><span>Supervisor Triage Actions</span><span class="stat-icon green">🔄</span></div>
+              <div id="dashStatReviews" class="stat-value">—</div>
+              <div class="stat-foot">Logged by supervisors</div>
+            </article>
+          </div>
+
+          <!-- Command Quick Launch Panels -->
+          <div class="admin-command-grid">
+            <div class="admin-card">
+              <div class="admin-card-icon" style="background:#fff0f0; color:#c53e4a;">📋</div>
+              <div class="admin-card-body">
+                <h3>Master Audit & Activity Stream</h3>
+                <p>Every single record update, defect status modification, and inspection logged across the railway network.</p>
+                <button class="btn btn-outline btn-sm" data-admin-shortcut="audit">Inspect Full Audit Trail →</button>
+              </div>
+            </div>
+            <div class="admin-card">
+              <div class="admin-card-icon" style="background:#eaf1ff; color:#2867e8;">👥</div>
+              <div class="admin-card-body">
+                <h3>Team & Role Administration</h3>
+                <p>Provision new field workers or supervisors, assign permissions, promote or revoke roles in real-time.</p>
+                <button class="btn btn-outline btn-sm" data-admin-shortcut="users">Manage Accounts & Roles →</button>
+              </div>
+            </div>
+            <div class="admin-card">
+              <div class="admin-card-icon" style="background:#edf8f3; color:#16845c;">🛡️</div>
+              <div class="admin-card-body">
+                <h3>Supervisor Hub Oversight</h3>
+                <p>Live monitoring of field workers, active inspection volume, and pending defect status approvals.</p>
+                <button class="btn btn-outline btn-sm" data-go="supervisor-hub">Open Supervisor Hub →</button>
+              </div>
+            </div>
+            <div class="admin-card">
+              <div class="admin-card-icon" style="background:#fff5e6; color:#b9780b;">🗺️</div>
+              <div class="admin-card-body">
+                <h3>Geographical Defect Network</h3>
+                <p>Map view of critical, high, and medium defects across railway corridors with GPS coordinates.</p>
+                <button class="btn btn-outline btn-sm" data-admin-shortcut="map">View Defect Map →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Regional State Divisions Command Panel -->
+          <section class="panel" style="margin-top:20px;">
+            <div class="panel-heading">
+              <div>
+                <h2>Regional State Divisions &amp; Maintenance Urgency</h2>
+                <p>Track operations, assigned supervisors, and open hazards ranked by changes required across state jurisdictions.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" data-go="state-maintenance">Detailed State Priority &amp; Changes →</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Regional Division</th>
+                    <th>Maintenance Urgency</th>
+                    <th>Assigned Supervisor</th>
+                    <th>Active Workers</th>
+                    <th>Inspections</th>
+                    <th>Open Defects</th>
+                    <th>Urgent Hazards</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminStateDivisionsTableBody">
+                  <tr><td colspan="8" class="table-empty">Loading division statistics...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Recent Network Activity -->
+          <div class="dashboard-split" style="margin-top:20px;">
+            <section class="panel">
+              <div class="panel-heading">
+                <div><h2>Recent Inspections (Network)</h2><p>Latest track safety assessments</p></div>
+                <button class="table-link" data-go="inspections">All inspections →</button>
+              </div>
+              <div id="recentInspections" class="table-responsive"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading">
+                <div><h2>Active Defect Reports</h2><p>Hazards flagged for triage</p></div>
+                <button class="table-link" data-go="defects">All defect reports →</button>
+              </div>
+              <div id="recentDefects" class="table-responsive"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- PAGE 2: Dedicated State Divisions & Maintenance Urgency Section -->
+        <section id="page-state-maintenance" class="page hidden">
+          <div class="page-heading heading-row">
+            <div>
+              <p class="eyebrow" style="color:#c53e4a">NATIONAL INFRASTRUCTURE PRIORITY &amp; DIVISION TRIAGE</p>
+              <h1>State Divisions — Reports &amp; Maintenance Required</h1>
+              <p class="muted">Particular section for each state displaying assigned reports, pending repairs, and priority score so administrators can immediately identify where track changes and engineering resources are needed most.</p>
+            </div>
+            <div class="heading-actions-bar">
+              <button class="btn btn-outline btn-sm" id="refreshAdminStatesBtn">↻ Refresh State Analysis</button>
+            </div>
+          </div>
+
+          <!-- Urgency summary banner -->
+          <div class="alert-box" id="adminUrgencySummary" style="background:#fff1f2; border:1px solid #fecdd3; border-radius:10px; padding:16px 20px; margin-bottom:20px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+            <div>
+              <strong style="color:#9f1239; font-size:15px; display:flex; align-items:center; gap:8px;">
+                <span>⚠️</span> State Maintenance Priority Assessment
+              </strong>
+              <p style="margin:4px 0 0; font-size:13px; color:#4c0519;">States are ranked dynamically by open defects, critical safety hazards, and track inspections requiring attention.</p>
+            </div>
+            <div id="adminHighestUrgencyBadge" class="badge badge-critical" style="font-size:13px; padding:8px 14px; font-weight:700;">Calculating priority...</div>
+          </div>
+
+          <!-- Detailed State Cards Grid -->
+          <div id="adminDetailedStateCards" style="display:flex; flex-direction:column; gap:20px;">
+            <div class="table-empty">Loading state division analytics...</div>
+          </div>
+        </section>
+
+        <!-- PAGE 3: Admin Center (Master Audit & Users) -->
+        <section id="page-admin-center" class="page hidden">
+          <div class="page-heading heading-row">
+            <div>
+              <p class="eyebrow" style="color:#c53e4a">SYSTEM GOVERNANCE</p>
+              <h1 id="adminTabTitle">Master Audit & Users</h1>
+              <p class="muted" id="adminTabDesc">Manage user accounts, roles, regional state division assignments, and view system audit streams.</p>
+            </div>
+            <div class="admin-center-tabs">
+              <button type="button" class="btn btn-outline btn-sm active" data-admin-tab="audit">📋 Audit Stream</button>
+              <button type="button" class="btn btn-outline btn-sm" data-admin-tab="users">👥 Team & Roles</button>
+              <button type="button" class="btn btn-outline btn-sm" data-admin-tab="create-user">➕ Add Team Member</button>
+              <button type="button" class="btn btn-quiet btn-sm" id="refreshAdminBtn">↻ Refresh</button>
+            </div>
+          </div>
+
+          <!-- TAB 1: Audit Stream -->
+          <div id="adminAuditTab">
+            <div class="filter-bar">
+              <input type="search" id="auditSearchInput" placeholder="Filter audit stream by user, remarks or action...">
+              <select id="auditRoleFilter" class="filter-select">
+                <option value="">All Roles</option>
+                <option value="admin">Administrator</option>
+                <option value="supervisor">Supervisor</option>
+                <option value="worker">Worker</option>
+              </select>
+              <select id="auditTypeFilter" class="filter-select">
+                <option value="">All Event Types</option>
+                <option value="status_update">Status Updates</option>
+                <option value="defect_created">Defects Reported</option>
+                <option value="inspection_created">Inspections Logged</option>
+              </select>
+            </div>
+            <div id="adminAuditTimeline" class="audit-timeline-stream">
+              <div class="table-empty">Loading system audit stream...</div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Users Management -->
+          <div id="adminUsersTab" class="hidden">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Email</th>
+                    <th>Current Role</th>
+                    <th>Regional State Division</th>
+                    <th>Inspections</th>
+                    <th>Defects</th>
+                    <th>Reviews</th>
+                    <th>Last Active</th>
+                    <th>Change Role</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersTableBody">
+                  <tr><td colspan="10" class="table-empty">Loading accounts...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 3: Create User -->
+          <div id="adminCreateUserTab" class="hidden">
+            <form id="adminCreateUserForm" class="form-stack card-form" style="max-width:600px;">
+              <label>Full name <span class="required">*</span>
+                <input type="text" name="name" minlength="2" maxlength="100" placeholder="e.g. Inspector Suresh Gowda" required>
+              </label>
+              <label>Email address <span class="required">*</span>
+                <input type="email" name="email" placeholder="e.g. suresh@railway.local" required>
+              </label>
+              <label>Initial password <span class="required">*</span> <span class="label-hint">At least 8 characters</span>
+                <input type="password" name="password" minlength="8" placeholder="Choose a temporary password" required>
+              </label>
+              <label>Assigned state division <span class="required">*</span>
+                <select name="state" required>
+                  <option value="Rajasthan">Rajasthan (North Western Railway)</option>
+                  <option value="Maharashtra">Maharashtra (Central / Western)</option>
+                  <option value="Delhi NCR">Delhi NCR (Northern Railway)</option>
+                  <option value="Karnataka">Karnataka (South Western Railway)</option>
+                  <option value="Gujarat">Gujarat (Western Railway)</option>
+                  <option value="All States" selected>All States (Central Railway Board)</option>
+                </select>
+              </label>
+              <label>System role <span class="required">*</span>
+                <select name="role" required>
+                  <option value="worker">Worker (Field inspections & defect reporting)</option>
+                  <option value="supervisor">Supervisor (Worker oversight, defect triage)</option>
+                  <option value="admin">Administrator (Complete master access)</option>
+                </select>
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" style="background:#c53e4a;">Create user account →</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- PAGE 3: Supervisor Hub Oversight -->
+        <section id="page-supervisor-hub" class="page hidden">
+          <div class="page-heading heading-row">
+            <div>
+              <p class="eyebrow" style="color:var(--blue)">SUPERVISOR OVERSIGHT</p>
+              <h1>Supervisor Hub Live View</h1>
+              <p class="muted">Monitor ongoing supervisor triage, repair actions, and field inspections across regions.</p>
+            </div>
+            <button class="btn btn-outline" id="refreshSupHubBtn">↻ Refresh Hub</button>
+          </div>
+          <div class="stat-grid" style="margin-bottom:20px;">
+            <article class="stat-card">
+              <div class="stat-top"><span>Assigned Field Workers</span><span class="stat-icon blue">👷</span></div>
+              <div id="supStatWorkers" class="stat-value">—</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Division Inspections</span><span class="stat-icon green">▤</span></div>
+              <div id="supStatInspections" class="stat-value">—</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Pending Triage</span><span class="stat-icon amber">⚠</span></div>
+              <div id="supStatOpenDefects" class="stat-value">—</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Under Repair</span><span class="stat-icon blue">🔧</span></div>
+              <div id="supStatRepairs" class="stat-value">—</div>
+            </article>
+          </div>
+          <section class="panel">
+            <div class="panel-heading"><h2>Field Workers Roster</h2></div>
+            <div id="supWorkerRoster" class="worker-roster-grid"></div>
+          </section>
+        </section>
+
+        <!-- PAGE 4: Inspections Register -->
+        <section id="page-inspections" class="page hidden">
+          <div class="page-heading heading-row">
+            <div><h1>Inspections Register</h1><p class="muted">All track checks logged across regional divisions.</p></div>
+          </div>
+          <div class="filter-bar">
+            <input type="search" id="inspectionSearch" placeholder="Search track sections, inspectors, notes...">
+            <select id="inspectionStateFilter" class="filter-select">
+              <option value="">All States</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Gujarat">Gujarat</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="West Bengal">West Bengal</option>
+              <option value="Tamil Nadu">Tamil Nadu</option>
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
+              <option value="Bihar">Bihar</option>
+            </select>
+            <select id="inspectionStatusFilter" class="filter-select">
+              <option value="">All Statuses</option>
+              <option value="Completed">Completed</option>
+              <option value="Requiring Attention">Requiring Attention</option>
+            </select>
+          </div>
+          <div class="table-responsive" id="inspectionTable"></div>
+        </section>
+
+        <!-- PAGE 5: Defect Reports -->
+        <section id="page-defects" class="page hidden">
+          <div class="page-heading heading-row">
+            <div><h1>Defect Reports</h1><p class="muted">Track anomalies, crack alerts, and repair progress.</p></div>
+            <div class="view-toggle-row">
+              <button type="button" class="btn btn-sm btn-outline active" data-defects-view="table">📋 Table View</button>
+              <button type="button" class="btn btn-sm btn-outline" data-defects-view="map">🗺️ GIS Map View</button>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <input type="search" id="defectSearch" placeholder="Search section, defect type, description...">
+            <select id="defectStateFilter" class="filter-select">
+              <option value="">All States</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Gujarat">Gujarat</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="West Bengal">West Bengal</option>
+              <option value="Tamil Nadu">Tamil Nadu</option>
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
+              <option value="Bihar">Bihar</option>
+            </select>
+            <select id="statusFilter" class="filter-select">
+              <option value="">All Statuses</option>
+              <option value="Reported">Reported</option>
+              <option value="Under Inspection">Under Inspection</option>
+              <option value="Repair in Progress">Repair in Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+            <select id="severityFilter" class="filter-select">
+              <option value="">All Severities</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div id="defectsMapWrap" class="hidden" style="margin-bottom:16px;">
+            <div id="networkDefectsMap" class="network-map-container"></div>
+          </div>
+          <div class="table-responsive" id="defectTable"></div>
+        </section>
+      </div>
+      <footer class="app-footer"><span>RailTrack Monitor • Port 5501 Admin Console</span></footer>
+    </main>
+  </div>
+
+  <dialog id="detailDialog" class="detail-dialog">
+    <div class="dialog-head">
+      <div><p class="eyebrow">RECORD DETAILS</p><h2 id="dialogTitle">Defect details</h2></div>
+      <button id="closeDialog" class="close-btn" aria-label="Close">×</button>
+    </div>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <script src="/vendor/leaflet.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>
